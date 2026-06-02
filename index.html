@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>문장 레벨 점검 시스템</title>
+
+<style>
+body {
+    background: #111;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 700px;
+    background: #000;
+    border: 3px solid #fff;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+h1 {
+    color: #4db8ff;
+    text-align: center;
+}
+
+textarea {
+    width: 100%;
+    height: 90px;
+    background: #000;
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 10px;
+    font-size: 16px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: 2px solid white;
+    cursor: pointer;
+    width: 100%;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #fff;
+}
+
+.good { color: #00ff88; }
+.mid { color: #ffcc00; }
+.bad { color: #ff4d4d; }
+
+.example {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #bbb;
+    border-top: 1px solid #333;
+    padding-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>🧠 문장 레벨 점검</h1>
+
+<p>👉 내가 만든 문장을 입력하세요</p>
+
+<textarea id="input"></textarea>
+
+<button onclick="check()">검사하기</button>
+
+<div id="result" class="result"></div>
+
+<div class="example">
+📌 힌트<br>
+- 관점 표현 사용 (예: 사회적 관점에서)<br>
+- 키워드 2개 연결 (A와 B)<br>
+- 이유 구조 (때문에 / 통해 / 결과)<br>
+</div>
+
+</div>
+
+<script>
+function check() {
+    const text = document.getElementById("input").value;
+    const result = document.getElementById("result");
+
+    let score = 0;
+    let feedback = [];
+
+    // 1. 관점 포함 여부
+    if (text.includes("관점")) {
+        score++;
+    } else {
+        feedback.push("👉 관점이 드러나게 써보세요 (ex. 사회적 관점에서)");
+    }
+
+    // 2. 키워드 연결 여부
+    if (text.includes("과") || text.includes("와")) {
+        score++;
+    } else {
+        feedback.push("👉 키워드 2개를 연결해보세요 (A와 B)");
+    }
+
+    // 3. 설명 구조
+    if (
+        text.includes("때문에") ||
+        text.includes("통해") ||
+        text.includes("결과") ||
+        text.includes("으로")
+    ) {
+        score++;
+    } else {
+        feedback.push("👉 이유/구조를 추가하면 더 좋아요");
+    }
+
+    // 평가 결과
+    let level = "";
+    let cls = "";
+
+    if (score === 3) {
+        level = "🔥 충돌 가능한 문장!";
+        cls = "good";
+    } else if (score === 2) {
+        level = "⚡ 거의 완성 (한 가지만 보완)";
+        cls = "mid";
+    } else {
+        level = "❗ 아직 재료 단계 (문장 더 발전 필요)";
+        cls = "bad";
+    }
+
+    result.innerHTML = `
+        <div class="${cls}">📊 결과: ${level}</div>
+        <br>
+        ${feedback.join("<br>")}
+        <br><br>
+        💡 다음 단계: 이 문장을 다른 관점과 비교하면 '관점 충돌'이 된다.
+    `;
+}
+</script>
+
+</body>
+</html>
